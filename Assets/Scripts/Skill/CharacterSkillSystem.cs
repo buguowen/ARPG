@@ -1,4 +1,4 @@
-using Character;
+using ARPGDemo.Character;
 using Common;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,15 +15,23 @@ namespace Skill
     {
         [SerializeField] private SkillData[] skills;
 
-        private CharacterStatus status;
         private CharacterAnimation chAnim;
+        private AnimationEventBehaviour animEventBehaviour;
 
         private Dictionary<int, float> skillCoolDowns = new Dictionary<int, float>();
         private SkillData currentSkill;
         private void Awake()
         {
-            status = GetComponent<CharacterStatus>();
-            chAnim = GetComponent<CharacterAnimation>();
+            chAnim = GetComponentInChildren<CharacterAnimation>();
+            animEventBehaviour = GetComponentInChildren<AnimationEventBehaviour>();
+        }
+        private void OnEnable()
+        {
+            animEventBehaviour.attackHandler += GenerateSkill;
+        }
+        private void OnDisable()
+        {
+            animEventBehaviour.attackHandler -= GenerateSkill;
         }
         public bool UseSkill(int id)
         {
@@ -50,15 +58,7 @@ namespace Skill
                     return false;
             }
 
-            // 3. sp检验
-            PlayerStatus player = status as PlayerStatus;
-            if(player != null)
-            {
-                if (player.Sp < currentSkill.costSp) return false;
-                player.ConsumeSp(currentSkill.costSp);
-            }
-
-            // 4. 释放技能
+            // 3. 动画
             skillCoolDowns[id] = Time.time;
             chAnim.PlayAnimation(currentSkill.animName);
 
@@ -69,7 +69,14 @@ namespace Skill
             GameObject hitfxGo = null;
             if (currentSkill.hitFxPrefab!=null)
             {
-                hitfxGo = Instantiate(currentSkill.hitFxPrefab);
+                Debug.Log("[开始生成技能预制体]");
+                hitfxGo = GameObjectPool.Instance.CreateGameObject(
+                    currentSkill.prefabName,
+                    currentSkill.skillPrefab,
+                    transform.position,
+                    transform.rotation
+                );
+                Debug.Log("[生成预制体成功]");
             }
             if(hitfxGo == null)
             {
@@ -77,9 +84,12 @@ namespace Skill
                 return;
             }
 
+            Debug.Log("[正在释放技能]");
             SkillDeployer deployer = hitfxGo.GetComponent<SkillDeployer>();
-            deployer.InitData(status, currentSkill);
+            currentSkill.owner = this.gameObject;
+            deployer.SkillData = currentSkill;
             deployer.DeploySkill();
+            Debug.Log("[释放技能完成]");
         }
     }
 }

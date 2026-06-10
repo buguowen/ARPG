@@ -33,6 +33,7 @@ namespace Common
             }
 
             GameObject go;
+            Debug.Log("[对象池] 无闲置游戏对象, 生成新的游戏对象");
             go = Instantiate(prefab, position, rotation);
             list.Add(go);
             return go;

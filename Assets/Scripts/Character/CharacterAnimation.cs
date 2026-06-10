@@ -1,8 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
-namespace Character
+namespace ARPGDemo.Character
 {
     ///<summary>
     /// 角色动画类
@@ -15,19 +14,20 @@ namespace Character
     {
         private Animator animator;
 
-        private string curAnim;
+        private string curAnim = "Idle";    //防止第一次调用PlayAnimation, SetBool(null, false): null报错
 
         private void Awake()
         {
-            animator = GetComponent<Animator>();
+            animator = GetComponentInChildren<Animator>();
         }
 
         public void PlayAnimation(string animName)
         {
             if (animName == curAnim) return;
 
-            animator.CrossFade(animName, 0.1f);
+            animator.SetBool(curAnim, false);
             curAnim = animName;
+            animator.SetBool(curAnim, true);
         }
     }
 }

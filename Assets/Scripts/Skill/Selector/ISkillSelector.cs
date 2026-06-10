@@ -10,6 +10,6 @@ namespace Skill
     ///</summary>
     public interface ISkillSelector
     {
-        Transform[] SelectTarget(SkillData data, Transform skillTF);
+        GameObject[] SelectTarget(SkillData data, Transform skillTF);
     }
 }

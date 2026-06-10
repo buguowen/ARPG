@@ -1,9 +1,8 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
-namespace Character
+namespace ARPGDemo.Character
 {
     ///<summary>
     /// ¶¯»­ÊÂ¼þ
@@ -12,17 +11,24 @@ namespace Character
     ///</summary>
     public class AnimationEventBehaviour : MonoBehaviour
     {
-        public event Action attackHandler;
-        public event Action cancelAnimationHandler;
+        private Animator animator;
 
+        public event Action attackHandler;
+        public event Action<string> cancelAnimationHandler;
+
+        private void Awake()
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
         public void OnAttack()
         {
             attackHandler?.Invoke();
         }
 
-        public void OnCancelAnimation()
+        public void OnCancelAnimation(string animName)
         {
-            cancelAnimationHandler?.Invoke();
+            animator.SetBool(animName, false);
+            cancelAnimationHandler?.Invoke(animName);
         }
 
     }

@@ -1,9 +1,8 @@
 using Skill;
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
-namespace Character
+namespace ARPGDemo.Character
 {
     ///<summary>
     /// ½ÇÉ«ÊäÈë¿ØÖÆ

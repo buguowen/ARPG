@@ -1,17 +1,8 @@
-using System;
+using Skill;
 
 
 namespace ARPGDemo.Config
 {
-    [Serializable]
-    public class SkillData : IConfigData
-    {
-        public int id;
-        public string prefabPath;
-
-        public int Id => id;
-    }
-
     ///<summary>
     /// [¼¼ÄÜÅäÖÃÀà]
     ///</summary>

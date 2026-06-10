@@ -12,28 +12,22 @@ namespace Skill
     {
         public override void DeploySkill()
         {
-            Type selectorType = Type.GetType(skillData.selectorName);
-            if(selectorType == null)
-            {
-                Debug.Log($"[配置表] 找不到选择器类型:{skillData.selectorName}");
-                return;
-            }
-            ISkillSelector selector  = Activator.CreateInstance(selectorType) as ISkillSelector;
-            Transform[] targets = selector.SelectTarget(skillData, this.transform);
+            GameObject[] targets = selector.SelectTarget(_skillData, this.transform);
 
-            foreach(string impactName in skillData.impactNames)
+            foreach(ISelfImpact self in selfImpacts)
             {
-                Type impactType = Type.GetType(impactName);
-                if(impactType == null)
+                self.SelfImpact(this, _skillData, _skillData.owner);
+            }
+
+            foreach(GameObject targetGO in targets)
+            {
+                foreach (ITargetImpact target in targetImpacts)
                 {
-                    Debug.Log($"[配置表] 找不到效果类型:{skillData.selectorName}");
-                    return;
+                    target.TargetImpact(this, _skillData, targetGO);
                 }
-                ISkillImpact impact = Activator.CreateInstance(impactType) as ISkillImpact;
-                impact.ApplyImpact(this, skillData, targets);
             }
 
-            Debug.Log("[启动释放器完成] 目标范围 | 应用效果");
+            CollectSkill();
         }
     }
 }

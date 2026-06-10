@@ -10,24 +10,24 @@ namespace Skill
     ///</summary>
     public class SectorSelector : ISkillSelector
     {
-        public Transform[] SelectTarget(SkillData data, Transform skillTF)
+        public GameObject[] SelectTarget(SkillData data, Transform skillTF)
         {
-            Collider[] targetsColliders = Physics.OverlapSphere(skillTF.position, data.distance);
-            List<Transform> target = new List<Transform>();
-            foreach(Collider temp in targetsColliders)
+            Collider[] targetsColliders = Physics.OverlapSphere(skillTF.position, data.attackDistance);
+            List<GameObject> target = new List<GameObject>();
+            foreach (Collider temp in targetsColliders)
             {
-                foreach(string tag in data.targetTags)
+                foreach (string tag in data.attackTargetTags)
                 {
-                    if(temp.CompareTag(tag))
+                    if (temp.CompareTag(tag))
                     {
                         Vector3 dirToTarget = temp.transform.position - skillTF.position;
                         float angle = Vector3.Angle(skillTF.forward, dirToTarget);
-                        if(angle + angle <= data.angle)
+                        if (angle <= data.attackAngle * 0.5f)
                         {
-                            target.Add(temp.transform);
+                            target.Add(temp.gameObject);
                         }
+                        break;
                     }
-                    break;
                 }
             }
             return target.ToArray();

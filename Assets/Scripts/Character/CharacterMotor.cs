@@ -1,23 +1,21 @@
 using Common;
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
-namespace Character
+namespace ARPGDemo.Character
 {
     ///<summary>
     /// 角色马达类
     ///     1. 提供接口: 移动, 旋转...
     ///</summary>
     
-    [RequireComponent(typeof(CharacterController), typeof(CharacterAnimation))]
+    [RequireComponent(typeof(CharacterController))]
     public class CharacterMotor : MonoBehaviour
     {
         [SerializeField] private float moveSpeed;
         [SerializeField] private float rotateSpeed;
         private const float GRAVITY = 9.8f;
 
-        private Camera mainCamera;
 
         private CharacterAnimation characterAnim;
         private CharacterController characterCtrl;
@@ -25,7 +23,7 @@ namespace Character
 
         private void Awake()
         {
-            characterAnim = GetComponent<CharacterAnimation>();
+            characterAnim = GetComponentInChildren<CharacterAnimation>();
             characterCtrl = GetComponent<CharacterController>();
         }
 
