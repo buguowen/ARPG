@@ -1,5 +1,4 @@
 
-
 using System.Collections.Generic;
 
 namespace Skill
@@ -11,13 +10,13 @@ namespace Skill
     {
         public static ISkillSelector CreateSelector(SkillData data)
         {
-            switch(data.skillSelectorType)
+            switch(data.config.skillSelectorType)
             {
-                case (SelectorType.Sector):
+                case (SkillSelectorType.Sector):
                     return new SectorSelector();
-                case (SelectorType.Circle):
+                case (SkillSelectorType.Circle):
                     return new CircleSelector();
-                case (SelectorType.Rectangle):
+                case (SkillSelectorType.Rectangle):
                     return new RectangleSelector();
                 default:
                     return new CircleSelector();
@@ -27,7 +26,7 @@ namespace Skill
         public static List<ISelfImpact> CreateSelfImpact(SkillData data)
         {
             var list = new List<ISelfImpact>();
-            list.Add(new CostSpSelfImpact());
+            //list.Add(new CostSpSelfImpact());
             return list;
         }
         public static List<ITargetImpact> CreateTargetImpact(SkillData data)

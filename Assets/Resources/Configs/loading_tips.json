@@ -1,0 +1,19 @@
+{
+  "tips": [
+    {
+      "bgImagePath": "UI/Textures/LoadingBgs/tip_bg_01",
+      "tipsTitle": "Deflect & Counter",
+      "tipsContent": "Press [L1] right before an enemy attack hits to deflect it.\nPress [R1] immediately after a successful deflection to perform a Counter-Attack.\n\nDeflection reduces the enemy's Posture. Countering right after can deal massive Posture damage."
+    },
+    {
+      "bgImagePath": "UI/Textures/LoadingBgs/tip_bg_02",
+      "tipsTitle": "Resurrection",
+      "tipsContent": "Even in defeat, the power of Resurrection allows you to rise once more.\nYour available resurrection charges are shown as pink circles on your HUD.\nIf all charges are depleted, your next death will be permanent."
+    },
+    {
+      "bgImagePath": "UI/Textures/LoadingBgs/tip_bg_03",
+      "tipsTitle": "Dodge & Slide",
+      "tipsContent": "Press the [Dodge] key to perform a quick step and avoid incoming attacks.\nDodging in sync with the enemy's attack timing allows you to escape cleanly.\nVery effective against sweeps or vertical strikes that cannot be deflected."
+    }
+  ]
+}

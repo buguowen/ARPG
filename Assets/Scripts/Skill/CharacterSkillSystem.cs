@@ -1,15 +1,13 @@
 using ARPGDemo.Character;
 using Common;
+using Config;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Skill
 {
     ///<summary>
-    /// ½ÇÉ«¼¼ÄÜÏµÍ³
-    ///     1. ¹ÒÔØ¶ÔÏó: ½ÇÉ«ÓÎÏ·¶ÔÏó
-    ///     2. ´æ´¢¼¼ÄÜ: ½ÇÉ«ÓµÓĞµÄ¼¼ÄÜÁĞ±í
-    ///     3. Ìá¹©½Ó¿Ú: ÊÍ·Å¼¼ÄÜ
+    /// è§’è‰²æŠ€èƒ½ç³»ç»Ÿ
     ///</summary>
     public class CharacterSkillSystem : MonoBehaviour
     {
@@ -20,6 +18,10 @@ namespace Skill
 
         private Dictionary<int, float> skillCoolDowns = new Dictionary<int, float>();
         private SkillData currentSkill;
+
+        // æŠ€èƒ½å†·å´å¼€å§‹äº‹ä»¶ã€‚å‚æ•°ï¼šæŠ€èƒ½IDï¼Œå†·å´å¼€å§‹æ—¶é—´(Time.time)ï¼Œå†·å´æ€»æ—¶é•¿
+        public event System.Action<int, float, float> OnSkillCooldownStarted;
+
         private void Awake()
         {
             chAnim = GetComponentInChildren<CharacterAnimation>();
@@ -35,11 +37,11 @@ namespace Skill
         }
         public bool UseSkill(int id)
         {
-            // 1. ´æÔÚ¼ìÑé
+            // 1. å¯»æ‰¾
             currentSkill = null;
             foreach (SkillData skill in skills)
             {
-                if (skill.id == id)
+                if (skill.config.id == id)
                 {
                     currentSkill = skill;
                     break;
@@ -47,49 +49,52 @@ namespace Skill
             }
             if (currentSkill == null)
             {
-                Debug.Log($"[UseSkill] ÎŞ·¨ÕÒµ½¼¼ÄÜID");
+                Debug.Log($"[UseSkill] æ— æ³•æ‰¾åˆ°ID");
                 return false;
             } 
 
-            // 2. ÀäÈ´Ê±¼ä¼ìÑé
+            // 2. å†·å´æ—¶é—´
             if(skillCoolDowns.ContainsKey(id))
             {
-                if (Time.time < skillCoolDowns[id] + currentSkill.coolTime) 
+                if (Time.time < skillCoolDowns[id] + currentSkill.config.coolTime) 
                     return false;
             }
 
-            // 3. ¶¯»­
+            // 3. å†·å´ä¸é‡Šæ”¾
             skillCoolDowns[id] = Time.time;
-            chAnim.PlayAnimation(currentSkill.animName);
+            chAnim.PlayAnimation(currentSkill.config.animName);
+
+            // è§¦å‘äº‹ä»¶é€šçŸ¥UIå±‚
+            OnSkillCooldownStarted?.Invoke(id, Time.time, currentSkill.config.coolTime);
 
             return true;
         }
         public void GenerateSkill()
         {
-            GameObject hitfxGo = null;
-            if (currentSkill.hitFxPrefab!=null)
+            GameObject skillPrefab = null;
+            if (currentSkill.config.skillPrefab!=null)
             {
-                Debug.Log("[¿ªÊ¼Éú³É¼¼ÄÜÔ¤ÖÆÌå]");
-                hitfxGo = GameObjectPool.Instance.CreateGameObject(
-                    currentSkill.prefabName,
-                    currentSkill.skillPrefab,
+                Debug.Log("[å¼€å§‹ç”ŸæˆæŠ€èƒ½é¢„åˆ¶ä½“]");
+                skillPrefab = GameObjectPool.Instance.CreateGameObject(
+                    currentSkill.config.skillPrefab.name,
+                    currentSkill.config.skillPrefab,
                     transform.position,
                     transform.rotation
                 );
-                Debug.Log("[Éú³ÉÔ¤ÖÆÌå³É¹¦]");
+                Debug.Log("[ç”Ÿæˆé¢„åˆ¶ä½“æˆåŠŸ]");
             }
-            if(hitfxGo == null)
+            if(skillPrefab == null)
             {
-                Debug.Log("[Éú³É¼¼ÄÜÔ¤ÖÆÌå] ÎŞ·¨ÕÒµ½ null");
+                Debug.Log("[ç”Ÿæˆé¢„åˆ¶ä½“] æ— æ³•æ‰¾åˆ° null");
                 return;
             }
 
-            Debug.Log("[ÕıÔÚÊÍ·Å¼¼ÄÜ]");
-            SkillDeployer deployer = hitfxGo.GetComponent<SkillDeployer>();
+            Debug.Log("[æ­£åœ¨é‡Šæ”¾æŠ€èƒ½]");
+            SkillDeployer deployer = skillPrefab.GetComponent<SkillDeployer>();
             currentSkill.owner = this.gameObject;
             deployer.SkillData = currentSkill;
             deployer.DeploySkill();
-            Debug.Log("[ÊÍ·Å¼¼ÄÜÍê³É]");
+            Debug.Log("[é‡Šæ”¾æŠ€èƒ½å®Œæˆ]");
         }
     }
 }

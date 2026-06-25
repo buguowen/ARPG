@@ -1,4 +1,5 @@
 using ARPGDemo.Character;
+using Character;
 using UnityEngine;
 
 namespace Skill
@@ -10,17 +11,17 @@ namespace Skill
     {
         public void TargetImpact(SkillDeployer deployer, SkillData data, GameObject target)
         {
-            CharacterStatus status = data.owner.GetComponent<CharacterStatus>();
+            Health status = data.owner.GetComponent<Health>();
             if (status == null)
             {
                 Debug.Log("[释放器] Caster: null, 无法找到释放者");
                 return;
             }
 
-            CharacterStatus targetStatus = target.GetComponent<CharacterStatus>();
-            if (targetStatus == null) return;
+            Health targetHp = target.GetComponent<Health>();
+            if (targetHp == null) return;
 
-            targetStatus.OnDamage((int)(status.BaseAttack * data.attackRatio));
+            targetHp.TakeDamage(data.config.damage);
             
         }
     }

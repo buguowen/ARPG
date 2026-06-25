@@ -12,17 +12,17 @@ namespace Skill
     {
         public GameObject[] SelectTarget(SkillData data, Transform skillTF)
         {
-            Collider[] targetsColliders = Physics.OverlapSphere(skillTF.position, data.attackDistance);
+            Collider[] targetsColliders = Physics.OverlapSphere(skillTF.position, data.config.impactDistance);
             List<GameObject> target = new List<GameObject>();
             foreach (Collider temp in targetsColliders)
             {
-                foreach (string tag in data.attackTargetTags)
+                foreach (string tag in data.config.impactTargetTags)
                 {
                     if (temp.CompareTag(tag))
                     {
                         Vector3 dirToTarget = temp.transform.position - skillTF.position;
                         float angle = Vector3.Angle(skillTF.forward, dirToTarget);
-                        if (angle <= data.attackAngle * 0.5f)
+                        if (angle <= data.config.impactAngle * 0.5f)
                         {
                             target.Add(temp.gameObject);
                         }

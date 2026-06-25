@@ -16,7 +16,6 @@ namespace Skill
     ///</summary>
     public abstract class SkillDeployer : MonoBehaviour
     {
-        // 策略对象 //?策略模式是什么,怎么理解
         protected ISkillSelector selector;
         protected ISelfImpact[] selfImpacts;
         protected ITargetImpact[] targetImpacts;
@@ -58,8 +57,8 @@ namespace Skill
         // 回收技能
         public void CollectSkill()
         {
-            if (_skillData.durationTime > 0)
-                GameObjectPool.Instance.CollectGameObject(this.gameObject, _skillData.durationTime);
+            if (_skillData.config.durationTime > 0)
+                GameObjectPool.Instance.CollectGameObject(this.gameObject, _skillData.config.durationTime);
             else
                 GameObjectPool.Instance.CollectGameObject(this.gameObject);
         }

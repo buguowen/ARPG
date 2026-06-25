@@ -12,12 +12,12 @@ namespace Skill
     {
         public GameObject[] SelectTarget(SkillData data, Transform skillTF)
         {
-            float r = data.attackDistance;
+            float r = data.config.impactDistance;
             Collider[] targets = Physics.OverlapSphere(skillTF.position, r);
             List<GameObject> result = new List<GameObject>();
             foreach (Collider temp in targets)
             {
-                foreach (string tag in data.attackTargetTags)
+                foreach (string tag in data.config.impactTargetTags)
                 {
                     if (temp.CompareTag(tag))
                     {
