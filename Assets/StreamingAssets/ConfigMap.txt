@@ -1,0 +1,3 @@
+BaseAttackSkill.prefab=Skill/BaseAttackSkill.prefab
+Bullet.prefab=Skill/Bullet.prefab
+SecondAttackSkill.prefab=Skill/SecondAttackSkill.prefab

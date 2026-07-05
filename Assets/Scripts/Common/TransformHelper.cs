@@ -5,32 +5,28 @@ using UnityEngine;
 namespace Common
 {
     ///<summary>
-    /// [Transform工具类]
-    ///     > 为Transform提供方便的扩展方法/工具函数
+    ///变换组件助手类
     ///</summary>
     public static class TransformHelper
     {
-        public static Transform GetChildByName(this Transform parent, string name)
+        /// <summary>
+        /// 未知路径，查找子物体
+        /// </summary>
+        /// <param name="transform">父物体</param>
+        /// <param name="childName">子物体名称</param>
+        /// <returns></returns>
+        public static Transform FindChildByName(this Transform transform, string childName)
         {
-            Transform child = parent.Find(name);
-            if (child != null) return child;
+            Transform resultTF = transform.Find(childName);
+            if (resultTF != null) return resultTF;
 
-            int count = parent.childCount;
-            for(int i=0; i< count; ++i)
+            for (int i = 0; i < transform.childCount; i++)
             {
-                child = parent.GetChild(i);
-                Transform result = child.GetChildByName(name);
-                if (result != null) return result;
+                resultTF = FindChildByName(transform.GetChild(i), childName);
+                if (resultTF != null) return resultTF;
             }
 
             return null;
-        }
-        public static void LookAtTarget(this Transform tf, Vector3 targetDir, float rotateSpeed)
-        {
-            if (targetDir == Vector3.zero) return;
-
-            Quaternion dir = Quaternion.LookRotation(targetDir);
-            tf.rotation = Quaternion.Lerp(tf.rotation, dir, rotateSpeed);
         }
     }
 }
