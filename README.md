@@ -20,7 +20,7 @@
     - 开启一个协程, 在协程中开启子线程进行场景资源加载
     - 在协程的 `while` 循环中, 通过 `yield return null` 每帧监听异步加载进度, 使用 `Mathf.MoveTowards` 对进度条的 `fillAmount` 进行平滑的数值插值
 
-![mainScreen](E:\Project\ARPG\gif\mainScreen.gif)
+![mainScreen](https://github.com/user-attachments/assets/d59b1a0c-0679-4a57-804c-2e83e3139e5c)
 
 ## HUD: 血条, 技能CD遮罩
 
@@ -37,7 +37,7 @@
     - 当技能成功释放时, `CharacterSkillSystem` 触发 `OnSkillCooldownStarted(id, startTime, coolTime)` 事件
     - `HUDController` 的`OnSkillCooldownStarted` 调用，方法内 `HUDView.StartSkillCooldown` 开始冷却遮罩
 
-![HUD](E:\Project\ARPG\gif\HUD.gif)
+![HUD](https://github.com/user-attachments/assets/ecb55916-489f-4158-ad2c-1cbb93d5cdd5)
 
 ## 技能系统
 
